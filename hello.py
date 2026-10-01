@@ -217,3 +217,163 @@ numbers=[3,8,11,16,21,24,29,32]
 r=list(filter(lambda g:g%2==0,numbers))
 c=list(map(lambda m:m*m,r))
 print(c)
+
+
+#opps
+
+class teacher:
+    def __init__(self,name,subject):
+        self.name=name
+        self.subject=subject
+    def introduce(self):
+        print("I am",self.name,"and i teach",self.subject)  
+    def assign(self,topic):
+        print(self.name,"assigned",topic)
+    def get_subject(self):
+        return self.subject
+class pythonteacher(teacher):
+    def introduce(self):
+        super().introduce()
+        print("i am",self.name,"and i am ",self.subject,"teacher")
+
+
+
+
+pythonteacher1=pythonteacher("Dheeraj","python")
+pythonteacher1.introduce()
+teacher1=teacher("dheeraj","Python")
+
+teacher1.assign("opps")
+teacher2=teacher("adithya","DBMS")
+
+print(teacher1.get_subject())
+
+
+class student:
+    def __init__(self,name,branch,year):
+        self.name=name
+        self.branch=branch
+        self.year=year
+    def intro(self):
+        print("i am",self.name,"i am from",self.branch,"in",self.year)
+student1=student("Dheeraj","CSE","2nd")        
+student2=student("Adithya","DS","2nd")
+student1.intro()
+student2.intro()
+
+
+class BanckAccount:
+    def __init__(self,balance):
+        self.__balance=balance
+    def deposite(self,amount):
+        self.__balance+=amount
+    def get_balance(self):
+        return self.__balance
+dep=BanckAccount(1000)
+
+dep.deposite(3000)
+print(dep.get_balance())
+
+class Dog:
+    def __init__(self,sound):
+        self.sound=sound
+    def speak(self):
+        return ( self.sound)
+class Cat:   
+    def __init__(self,beep):
+        self.beep=beep
+    def speak(self):
+        return ( self.beep)
+def make_sound(animal):
+        return(animal.speak())
+
+d=Dog("woof")
+c=Cat("meow")
+
+print(d.speak())
+print(c.speak()) 
+print(make_sound(d))
+print(make_sound(c))
+
+
+class bankaccount:
+    def __init__(self,name,balance):
+        self.name=name
+        self.__balance=balance
+    def deposite(self,amount):
+        self.__balance+=amount
+        print("deposite:",self.__balance)
+    def get_Balance(self):
+        return self.__balance 
+    def acc_type(self):
+        print ("regular bank acct")
+
+class SavingsAccount(bankaccount):
+    def __init__(self,name,balance):
+        super().__init__(name,balance)
+    def add_interest(self):
+        interest=self.get_Balance()*0.05
+        self.deposite(interest)
+        print("interest",interest)
+    def acc_type(self):
+        print("Savings acct")    
+def show_acc(account):
+    return account.acc_type()
+
+
+
+acc1=bankaccount("Aadi",2000)
+acc2=SavingsAccount("Dheeraj",1000)        
+acc2.add_interest()
+acc2.get_Balance()
+show_acc(acc1)
+show_acc(acc2)
+
+
+from abc import ABC,abstractmethod
+class payment(ABC):
+    @abstractmethod
+    def pay(self):
+      pass
+class UPIPayment(payment):
+    def pay(self):
+        print("Payment through UPI")
+class CardPayment(payment):
+    def pay(self):
+       print("Payment through the card")
+upi=UPIPayment()
+card=CardPayment()       
+upi.pay()
+card.pay()  
+
+
+class Bankaccount:
+    def __init__(self,name,balance):
+        self.name=name
+        self.__balance=balance
+    def deposite(self,amount):
+        self.__balance+=amount
+        print("deposite:",self.__balance)
+    def getbalance(self):
+        return self.__balance
+    def acctype(self):
+        print("Regular Account")  
+class savingsaccount(Bankaccount):
+    def __init__(self,name,balance):
+        super().__init__(name,balance)
+    def addint(self):
+        interest=self.getbalance()*0.05
+        self.deposite(interest)
+        print("interest:",interest)
+    def acctype(self):
+        print("Savings account")                     
+
+def showacc(acc):
+    return acc.acctype()
+
+a1=Bankaccount("Dheeraj",1000)
+a2=savingsaccount("Dheeraj",15000)
+showacc(a1)
+showacc(a2)
+a2.addint()
+

@@ -11,30 +11,30 @@ if category.isalpha():
 else:
     print("Category should have only letter")
 
-discription=input("Enter discription:") 
+description=input("Enter description:") 
 
-if discription.replace(" ","").isalpha():
-    print(discription)
+if description.replace(" ","").isalpha():
+    print(description)
 else:
-    print("discription should have only letter")
+    print("description should have only letter")
 
 try:
      amount=float(input("Enter the amount:"))
      amount_valid = True
-except:
+except ValueError:
     amount_valid=False
 
 category_valid= category.isalpha() 
 
-discription_valid= discription.replace(" ","").isalpha()  
+description_valid= description.replace(" ","").isalpha()  
 
-if not amount_valid or not category_valid or not discription_valid:
+if not amount_valid or not category_valid or not description_valid:
     print("Invalid Entry, please try again!")
 else:
     expense={
-    "amount":f"{amount:.2f}",
+    "amount":amount,
     "category":category,
-    "discription":discription
+    "description":description
     }
     expenses.append(expense) 
     print(expense)   

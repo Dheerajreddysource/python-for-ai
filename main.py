@@ -31,8 +31,7 @@ def add_expense():
         "description":description,
         "date":datetime.now().strftime("%d %b %Y,%I:%M %p")
         }
-        expenses.append(expense) 
-        print(expense) 
+        expenses.append(expense)  
         save_expenses()
 
 def save_expenses():
@@ -54,8 +53,7 @@ def show_expenses():
 
 try: 
     with open("expense.json","r") as file:
-        expenses=json.load(file)
-    print(expenses)    
+        expenses=json.load(file)    
 except FileNotFoundError:
     expenses=[] 
                

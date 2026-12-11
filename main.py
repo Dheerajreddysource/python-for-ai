@@ -59,16 +59,45 @@ try:
 except FileNotFoundError:
     expenses=[] 
                
+   
+def delete_expense():
+    if len(expenses)==0:
+        print("There are no Expenses")
+        return
+    print("---Select Expense to delete---")
+    for index,ex in enumerate(reversed(expenses),start=1):
+        print(f"{index} | {ex.get('date','N/A')} | {ex['category']} | {ex['description']} | {ex['amount']:.2f}")
+    choice=input("Choose Transaction to delete:")
+    try:
+       choice=int(choice)
+    except ValueError:
+       print("Enter a valid number")
+       return  
+    if  choice<1 or choice>len(expenses):
+        print("Invalid transaction number")
+        return
+    x=len(expenses)-choice
+    print("For confirmation for deletion press yes")
+    confirmation=input("Type yes for confim :").strip().lower()
+    if confirmation=="yes":
+            expenses.pop(x)
+            save_expenses()
+            print("Expense deleted successfully")
+            return
+    else:
+        print("Deletion cancelled")
+        return        
+        
 while True:
-    print("\n1.Add expense\n2.List expenses\n3.Quit")
+    print("\n1.Add expense\n2.List expenses\n3.Delete\n4.Quit")
     choice=input("Choose: ")
     if choice == "1": 
         add_expense()
     elif choice == "2":
             show_expenses()
-    elif  choice == "3":    
-           break
+    elif  choice == "3":       
+           delete_expense()
+    elif choice =="4":
+        break       
     else:
         print("Invalid choice")
-   
-
